@@ -3,80 +3,136 @@
 This project was developed as part of the **Sockets worksheet** provided in  
 `docs/sockets_worksheet1.pdf`, for the course *Technologies of Integration*.
 
-The goal is to practice **TCP (Stream Sockets)** and **UDP (Datagram Sockets)** communication in Java.
+The main goal is to practice **TCP (Stream Sockets)** and **UDP (Datagram Sockets)** communication in Java through a set of progressive exercises.
 
 ---
 
 ## Project Structure
 
-The project is organized using Maven and follows a clear package structure:
+The project is organized using Maven and follows a clear and modular package structure:
 
-- `common` – shared utilities and constants
-- `tcp` – TCP client and server implementations
-- `udp` – UDP client and server implementations
-- `model` – data objects (used in other exercises)
+- `pt.estga.ti.sockets.common`  
+  Shared constants and utility classes.
+
+- `pt.estga.ti.sockets.model`  
+  Data models used for data transfer (e.g. `Course`).
+
+- `pt.estga.ti.sockets.tcp`  
+  TCP client and server implementations.
+
+- `pt.estga.ti.sockets.udp`  
+  UDP client and server implementations.
 
 ---
 
 ## Requirements
 
-- Java JDK 21 or higher
+- Java JDK **21 or higher**
 - Maven
-- Command Line or IntelliJ IDEA
+- Command Line (bash / PowerShell) or IntelliJ IDEA
 
 ---
 
-## How to Run (Command Line)
+## Build Project
 
-First, compile the project:
+Compile the project using Maven:
 
 ```bash
 mvn compile
 ```
 
-### Exercise 1 – TCP (Reverse String)
+---
 
-#### 1. Start the TCP Server
+## Exercise 1 – Reverse String
+
+### TCP Version
+
 ```bash
 java -cp target/classes pt.estga.ti.sockets.tcp.server.ReverseServerTCP
-```
-
-The server will start and wait for a client connection.
-
-#### 2. Start the TCP Client (in another terminal)
-```bash
 java -cp target/classes pt.estga.ti.sockets.tcp.client.ReverseClientTCP
 ```
 
-Enter a string when prompted.  
-The server will reverse the string and send it back to the client.
-
 ---
 
-### Exercise 1 – UDP (Reverse String)
+### UDP Version
 
-#### 1. Start the UDP Server
 ```bash
 java -cp target/classes pt.estga.ti.sockets.udp.server.ReverseServerUDP
-```
-
-#### 2. Start the UDP Client (in another terminal)
-```bash
 java -cp target/classes pt.estga.ti.sockets.udp.client.ReverseClientUDP
 ```
 
-The client sends a string in a datagram packet and receives the reversed string as a response.
+---
+
+## Exercise 2 – Date and Time
+
+### TCP Version
+
+```bash
+java -cp target/classes pt.estga.ti.sockets.tcp.server.DateTimeServerTCP
+java -cp target/classes pt.estga.ti.sockets.tcp.client.DateTimeClientTCP
+```
 
 ---
 
-## Notes
+### UDP Version
 
-- The server **must be started before the client**.
-- TCP uses a persistent connection, while UDP uses independent datagram packets.
-- Ports are defined in the `Constants` class.
+```bash
+java -cp target/classes pt.estga.ti.sockets.udp.server.DateTimeServerUDP
+java -cp target/classes pt.estga.ti.sockets.udp.client.DateTimeClientUDP
+```
+
+---
+
+## Exercise 3 – File Download
+
+### TCP Version
+
+```bash
+java -cp target/classes pt.estga.ti.sockets.tcp.server.DownloadFileServerTCP
+java -cp target/classes pt.estga.ti.sockets.tcp.client.DownloadFileClientTCP
+```
+
+---
+
+### UDP Version
+
+```bash
+java -cp target/classes pt.estga.ti.sockets.udp.server.DownloadFileServerUDP
+java -cp target/classes pt.estga.ti.sockets.udp.client.DownloadFileClientUDP
+```
+
+---
+
+## Exercise 4 – Course Information
+
+### TCP Version
+
+```bash
+java -cp target/classes pt.estga.ti.sockets.tcp.server.CourseServerTCP
+java -cp target/classes pt.estga.ti.sockets.tcp.client.CourseClientTCP
+```
+
+---
+
+### UDP Version
+
+```bash
+java -cp target/classes pt.estga.ti.sockets.udp.server.CourseServerUDP
+java -cp target/classes pt.estga.ti.sockets.udp.client.CourseClientUDP
+```
+
+---
+
+## Important Notes
+
+- The server must always be started before the client.
+- TCP guarantees delivery and ordering of data.
+- UDP is faster but does not guarantee delivery.
+- Ports and paths are defined in the `Constants` class.
 
 ---
 
 ## Author
 
-Developed for academic purposes as part of the UC: Tecnologias de Integração Sockets worksheet.
+Developed for academic purposes as part of the course  
+**Tecnologias de Integração** — Sockets Worksheet.

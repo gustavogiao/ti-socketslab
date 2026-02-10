@@ -11,10 +11,9 @@ import java.net.Socket;
 public class DateTimeServerTCP {
 
     public static void main(String[] args) {
-        int port = Constants.TCP_PORT_EX2;
-        System.out.println("[TCP Server] Starting on port " + port);
+        System.out.println("[TCP Server] Starting on port " + Constants.TCP_PORT_EX2);
 
-        try(ServerSocket serverSocket = new ServerSocket(port)) {
+        try(ServerSocket serverSocket = new ServerSocket(Constants.TCP_PORT_EX2)) {
             System.out.println("[TCP Server] Waiting for client...");
 
             try(Socket socket = serverSocket.accept()){

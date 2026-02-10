@@ -10,10 +10,9 @@ import java.nio.charset.StandardCharsets;
 public class ReverseServerUDP {
 
     public static void main(String[] args) {
-        int port = Constants.UDP_PORT_EX1;
-        System.out.println("[UDP Server] is listening on port " + port);
+        System.out.println("[UDP Server] is listening on port " + Constants.UDP_PORT_EX1);
 
-        try (DatagramSocket socket = new DatagramSocket(port)) {
+        try (DatagramSocket socket = new DatagramSocket(Constants.UDP_PORT_EX1)) {
 
             byte[] buffer = new byte[Constants.BUFFER_SIZE];
             DatagramPacket request =
