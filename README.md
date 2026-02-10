@@ -1,7 +1,7 @@
 # Sockets Worksheet – Java (TCP & UDP)
 
 This project was developed as part of the **Sockets worksheet** provided in  
-`sockets_worksheet1.pdf`, for the course *Technologies of Integration*.
+`docs/sockets_worksheet1.pdf`, for the course *Technologies of Integration*.
 
 The goal is to practice **TCP (Stream Sockets)** and **UDP (Datagram Sockets)** communication in Java.
 
